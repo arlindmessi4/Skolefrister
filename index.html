@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <title>Skolefrister</title>
+  <link rel="icon" href="ikon.svg">
+  <link rel="stylesheet" href="stil.css">
+  <script defer src="frister.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ruter" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="kal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="sjekk" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="ferdig" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+  <symbol id="pluss" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="pil" viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7"/></symbol>
+  <symbol id="lukk" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="hent" viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></symbol>
+  <symbol id="eks" viewBox="0 0 24 24"><path d="M10 5q0 7 7 7-7 0-7 8 0-8-7-8 7 0 7-7Zm8-3v6m-3-3h6m-2 11v5m-2.5-2.5h5"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  <symbol id="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></symbol>
+  <symbol id="maanen" viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-12 9.4 9.4 0 1 0 11 12Z"/><path d="M17 2v6m-3-3h6"/></symbol>
+</svg>
+<header>
+  <div class="ramme topp">
+    <button id="hjem" aria-label="Til oversikten"><img alt="" src="ikon.svg">Skolefrister</button>
+    <nav aria-label="Hovedmeny">
+      <button data-vis="oversikt"><svg><use href="#ruter"/></svg>Oversikt</button>
+      <button data-vis="kalender"><svg><use href="#kal"/></svg>Kalender</button>
+      <button data-vis="levert"><svg><use href="#ferdig"/></svg>Levert</button>
+    </nav>
+    <button class="primaer" id="ny"><svg><use href="#pluss"/></svg>Ny oppgave</button>
+  </div>
+</header>
+<main class="ramme">
+  <section class="intro" aria-labelledby="hilsen">
+    <div class="introtekst">
+      <div class="dato"><svg><use id="dagsikon" href="#sol"/></svg><span id="dagsdato"></span></div>
+      <h1 id="hilsen">Skolefrister</h1>
+      <p id="oppsummering"></p>
+    </div>
+    <svg class="tegning" viewBox="0 0 460 210" aria-hidden="true">
+      <defs>
+        <pattern id="rutenett" width="18" height="18" patternUnits="userSpaceOnUse">
+          <path d="M18 0H0V18" fill="none" stroke="#7868cc" stroke-opacity=".19"/>
+        </pattern>
+      </defs>
+      <circle cx="258" cy="129" r="170" fill="url(#rutenett)" transform="rotate(-9 258 129)"/>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 151c54 34 93-70 53-59-39 11 52 90 87-1S222 18 229 12" fill="none" stroke="#9382dc" stroke-width="2.5" stroke-dasharray="6 8"/>
+        <g stroke="#30275c" stroke-width="3">
+          <path d="M105 48q17 2 21-18 0 20 17 22-18 0-21 19 0-19-17-23Z" fill="#ffc450"/>
+          <path d="M377 59q16 1 19-18 0 18 14 21-16 0-19 18 0-16-14-21Z" fill="#fff"/>
+          <path d="M392 154q12 1 14-12 0 13 12 14-12 0-14 13 0-13-12-15Z" fill="#ffc450"/>
+          <g transform="rotate(-12 244 115)">
+            <rect x="162" y="39" width="168" height="208" rx="16" fill="#a291ff"/>
+            <rect x="152" y="30" width="169" height="209" rx="15" fill="#fffdf7"/>
+            <path d="M174 67h123" stroke="#c2b8ee"/>
+            <path d="M176 42V27q0-10 9-10t9 10m17 15V27q0-10 9-10t9 10m17 15V27q0-10 9-10t9 10m17 15V27q0-10 9-10t9 10" fill="none" stroke-width="5"/>
+            <g fill="#332c5b" stroke="none"><circle cx="176" cy="43" r="4.5"/><circle cx="211" cy="43" r="4.5"/><circle cx="246" cy="43" r="4.5"/><circle cx="281" cy="43" r="4.5"/></g>
+            <g fill="#9ee0c3"><rect x="174" y="85" width="21" height="21" rx="5"/><rect x="174" y="125" width="21" height="21" rx="5"/><rect x="174" y="165" width="21" height="21" rx="5" fill="#fff"/></g>
+            <path d="m179 94 6 6 14-18m-20 52 6 6 14-18" fill="none" stroke-width="4"/>
+            <path d="M213 94h77m-77 40h55m-55 40h64" stroke-width="5"/>
+            <path d="M213 104h47m-47 40h66m-66 40h31" stroke="#c0b6e7" stroke-width="3"/>
+          </g>
+          <g transform="translate(360 36) rotate(31)">
+            <rect x="-15" y="-12" width="30" height="39" rx="10" fill="#ff927f"/>
+            <path d="M-15 20h30v123l-15 34-15-34Z" fill="#ffce5c"/>
+            <path d="M5 25h10v119H5" fill="#ffad43" stroke="none"/>
+            <path d="M-5 20v119M6 20v119" fill="none"/>
+            <path d="M-15 13h30v12h-30z" fill="#fff"/>
+            <path d="M-15 143q5-8 10 0 5-8 10 0 5-8 10 0l-15 34Z" fill="#ffe6c0"/>
+            <path d="m-5 166 5 11 5-11Z" fill="#30275c"/>
+          </g>
+          <g transform="translate(141 163) rotate(9)">
+            <circle r="32" fill="#ffcf62"/>
+            <path d="M-14 5q13 20 28 0" fill="none" stroke-width="3.5"/>
+            <path d="M-9-9v6m18-6v6" stroke-width="5"/>
+          </g>
+        </g>
+        <path d="M90 146l-15-4m21-9-11-13M337 29l-6-12m44 5 7-11" fill="none" stroke="#7760cc" stroke-width="4"/>
+      </g>
+    </svg>
+  </section>
+
+  <div class="kolonner">
+    <section class="oppgaver" aria-labelledby="listeNavn">
+      <div class="rad">
+        <h2 id="listeNavn">Mine oppgaver</h2>
+        <label class="fagvalg"><svg><use href="#filter"/></svg><span id="valgtFag">Alle fag</span><svg class="ned"><use href="#pil"/></svg>
+          <select aria-label="Filtrer etter fag" id="fagfilter"></select>
+        </label>
+      </div>
+      <div id="perioder" aria-label="Vis oppgaver" role="group"></div>
+      <div id="demoRad" hidden>Du ser eksempeloppgaver. <button id="fjernDemo" class="lenke">Fjern eksempler</button></div>
+      <div id="liste"></div>
+    </section>
+    <aside id="maaned" aria-label="Kalender">
+      <div class="rad">
+        <h2 id="maanedsnavn"></h2>
+        <div class="piler">
+          <button aria-label="Forrige måned" id="forrige" class="ikon"><svg class="bak"><use href="#pil"/></svg></button>
+          <button aria-label="Neste måned" id="neste" class="ikon"><svg><use href="#pil"/></svg></button>
+        </div>
+      </div>
+      <div class="ukedager" aria-hidden="true"><span>Ma</span><span>Ti</span><span>On</span><span>To</span><span>Fr</span><span>Lø</span><span>Sø</span></div>
+      <div id="dager"></div>
+      <div class="kalbunn"><span><i></i>Åpen frist</span><button id="idag" class="lenke">Gå til i dag</button></div>
+    </aside>
+  </div>
+  <footer><button id="lagring"><svg><use href="#database"/></svg><span id="lagrestatus">Lagres i denne nettleseren</span><span class="lenke">Sikkerhetskopi</span></button></footer>
+</main>
+
+<dialog id="rediger" aria-labelledby="skjemaNavn">
+  <form id="skjema">
+    <div class="rad"><h2 id="skjemaNavn">Ny oppgave</h2><button type="button" class="ikon" data-lukk aria-label="Lukk"><svg><use href="#lukk"/></svg></button></div>
+    <label>Oppgave<input name="tittel" required maxlength="120" autofocus placeholder="F.eks. Skriv et essay" autocomplete="off"></label>
+    <label>Fag<input name="fag" required list="fagliste" maxlength="40" placeholder="Skriv eller velg fag" autocomplete="off"></label>
+    <datalist id="fagliste"></datalist>
+    <div class="feltrad">
+      <label>Frist<input name="dag" type="date" min="1900-01-01" max="9999-12-31" required></label>
+      <label>Klokkeslett<input name="tid" type="time" required></label>
+    </div>
+    <label>Notater (valgfritt)<textarea name="notat" maxlength="3000" rows="3" placeholder="Hva må du huske?"></textarea></label>
+    <div class="handlinger">
+      <button class="fare" id="slett" type="button">Slett</button>
+      <button class="sekundaer" type="button" data-lukk>Avbryt</button>
+      <button class="primaer" id="lagre">Lagre oppgave</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="kopi" aria-labelledby="kopiNavn">
+  <div class="rad"><h2 id="kopiNavn">Sikkerhetskopi</h2><button class="ikon" data-lukk aria-label="Lukk"><svg><use href="#lukk"/></svg></button></div>
+  <p>Oppgavene lagres i nettleseren på denne enheten. Last ned en kopi før du bytter enhet eller sletter nettleserdata.</p>
+  <button id="lastNed" class="primaer"><svg><use href="#hent"/></svg>Last ned kopi</button>
+  <button id="lesInn" class="sekundaer">Hent fra fil</button>
+  <input id="fil" type="file" accept=".json,application/json" hidden>
+  <p id="filfeil" role="alert"></p>
+</dialog>
+<dialog id="bekreft" aria-labelledby="sporsmaal">
+  <h2 id="sporsmaal"></h2><p id="varsel"></p>
+  <form method="dialog" class="handlinger">
+    <button class="sekundaer" value="nei" autofocus>Avbryt</button>
+    <button class="primaer" value="ja" id="ja"></button>
+  </form>
+</dialog>
+<div id="melding" role="status" hidden></div>
+<noscript>Slå på JavaScript for å bruke Skolefrister.</noscript>
+</body>
+</html>
